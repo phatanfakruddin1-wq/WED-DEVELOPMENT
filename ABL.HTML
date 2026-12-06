@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Shopping Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+/* Navigation Bar */
+header {
+    background-color: #232f3e;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: orange;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: orange;
+}
+
+.cart {
+    background-color: orange;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Promotional Banner */
+.banner {
+    background: linear-gradient(to right, #ff9800, #ff5722);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.banner h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 18px;
+}
+
+/* Categories */
+.categories {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.categories h2 {
+    margin-bottom: 20px;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-list button {
+    background-color: #232f3e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.category-list button:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* Products */
+.products {
+    padding: 30px 5%;
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+}
+
+.description {
+    color: #666;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.rating {
+    color: #ff9800;
+    margin: 8px;
+}
+
+.price {
+    color: green;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.old-price {
+    color: gray;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.discount {
+    color: red;
+    font-weight: bold;
+    margin: 8px;
+}
+
+.product-card button {
+    background-color: #ff9800;
+    color: black;
+    border: none;
+    padding: 11px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product-card button:hover {
+    background-color: #e68900;
+}
+
+/* Footer */
+footer {
+    background-color: #232f3e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .banner h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo">ShopEasy</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="cart">
+        🛒 Cart: <span id="cart-count">0</span>
+    </div>
+</header>
+
+<!-- Promotional Banner -->
+<section class="banner">
+    <h1>Welcome to ShopEasy!</h1>
+    <p>Big Shopping Festival - Get Up To 50% OFF</p>
+    <br>
+    <p>Shop Your Favourite Products at Best Prices!</p>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+    <h2>Product Categories</h2>
+
+    <div class="category-list">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('electronics')">Electronics</button>
+        <button onclick="filterProducts('fashion')">Fashion</button>
+        <button onclick="filterProducts('shoes')">Shoes</button>
+        <button onclick="filterProducts('accessories')">Accessories</button>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products" id="products">
+    <h2>Our Popular Products</h2>
+
+    <div class="product-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card" data-category="electronics">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+            <h3>Wireless Headphones</h3>
+            <p class="description">High-quality wireless headphones with clear sound.</p>
+            <p class="rating">★★★★★ (4.8)</p>
+            <p class="price">₹1,499</p>
+            <p class="old-price">₹2,999</p>
+            <p class="discount">50% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-category="fashion">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T Shirt">
+            <h3>Men's T-Shirt</h3>
+            <p class="description">Comfortable and stylish cotton T-shirt.</p>
+            <p class="rating">★★★★☆ (4.5)</p>
+            <p class="price">₹599</p>
+            <p class="old-price">₹999</p>
+            <p class="discount">40% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-category="electronics">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+            <h3>Smart Watch</h3>
+            <p class="description">Modern smartwatch with fitness tracking.</p>
+            <p class="rating">★★★★★ (4.7)</p>
+            <p class="price">₹1,999</p>
+            <p class="old-price">₹3,999</p>
+            <p class="discount">50% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-category="shoes">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+            <h3>Sports Shoes</h3>
+            <p class="description">Lightweight and comfortable running shoes.</p>
+            <p class="rating">★★★★☆ (4.4)</p>
+            <p class="price">₹1,299</p>
+            <p class="old-price">₹2,499</p>
+            <p class="discount">48% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" data-category="accessories">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500" alt="Bag">
+            <h3>Stylish Handbag</h3>
+            <p class="description">Elegant handbag for everyday use.</p>
+            <p class="rating">★★★★★ (4.6)</p>
+            <p class="price">₹899</p>
+            <p class="old-price">₹1,499</p>
+            <p class="discount">40% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-category="electronics">
+            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" alt="Mobile Phone">
+            <h3>Smartphone</h3>
+            <p class="description">Powerful smartphone with modern features.</p>
+            <p class="rating">★★★★★ (4.9)</p>
+            <p class="price">₹12,999</p>
+            <p class="old-price">₹15,999</p>
+            <p class="discount">19% OFF</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <h3>ShopEasy Online Shopping</h3>
+    <p>Thank you for visiting our website!</p>
+    <p>© 2026 ShopEasy. All Rights Reserved.</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+let cartCount = 0;
+
+function addToCart() {
+    cartCount++;
+    document.getElementById("cart-count").innerText = cartCount;
+    alert("Product added to cart successfully!");
+}
+
+function filterProducts(category) {
+    let products = document.querySelectorAll(".product-card");
+
+    products.forEach(function(product) {
+        if (category === "all" ||
+            product.dataset.category === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

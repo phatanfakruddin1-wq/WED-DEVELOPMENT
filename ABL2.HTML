@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Learning Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6fb;
+    color: #333;
+}
+
+/* Navigation Bar */
+header {
+    background-color: #172554;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to right, #1e3a8a, #3b82f6);
+    color: white;
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background-color: #facc15;
+    color: #172554;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    text-align: center;
+    padding: 35px 5%;
+}
+
+.categories h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-list button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.category-list button:hover {
+    background-color: #172554;
+}
+
+/* Courses */
+.courses {
+    padding: 35px 5%;
+}
+
+.courses h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 30px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.course-info {
+    padding: 18px;
+}
+
+.course-info h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.course-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.instructor {
+    color: #2563eb !important;
+    font-weight: bold;
+}
+
+.rating {
+    color: #f59e0b !important;
+}
+
+.course-info button {
+    width: 100%;
+    padding: 11px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.course-info button:hover {
+    background-color: #172554;
+}
+
+/* Learning Objectives */
+.objectives {
+    background-color: #dbeafe;
+    padding: 40px 10%;
+    text-align: center;
+}
+
+.objectives h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.objectives ul {
+    display: inline-block;
+    text-align: left;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* Progress Section */
+.progress-section {
+    padding: 40px 10%;
+    text-align: center;
+}
+
+.progress-section h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.progress-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    background-color: #ddd;
+    height: 18px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    background-color: #22c55e;
+    width: 65%;
+    height: 100%;
+}
+
+/* Footer */
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo">LearnHub</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#courses">Courses</a>
+        <a href="#progress">My Learning</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <h1>Welcome to LearnHub</h1>
+    <p>Learn New Skills and Build Your Bright Future!</p>
+    <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+        Explore Courses
+    </button>
+</section>
+
+<!-- Course Categories -->
+<section class="categories" id="categories">
+    <h2>Course Categories</h2>
+
+    <div class="category-list">
+        <button onclick="filterCourses('all')">All Courses</button>
+        <button onclick="filterCourses('programming')">Programming</button>
+        <button onclick="filterCourses('design')">Web Design</button>
+        <button onclick="filterCourses('business')">Business</button>
+        <button onclick="filterCourses('data')">Data Science</button>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="courses" id="courses">
+    <h2>Popular Online Courses</h2>
+
+    <div class="course-grid">
+
+        <!-- Course 1 -->
+        <div class="course-card" data-category="programming">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500" alt="Python Course">
+            <div class="course-info">
+                <h3>Python Programming</h3>
+                <p>Learn Python from basics to advanced programming concepts.</p>
+                <p class="instructor">Instructor: John Smith</p>
+                <p class="rating">★★★★★ 4.8 Rating</p>
+                <p>Duration: 8 Weeks</p>
+                <button onclick="enrollCourse('Python Programming')">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card" data-category="design">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=500" alt="Web Design">
+            <div class="course-info">
+                <h3>Web Designing</h3>
+                <p>Learn HTML, CSS and JavaScript to build attractive websites.</p>
+                <p class="instructor">Instructor: Sarah Johnson</p>
+                <p class="rating">★★★★★ 4.7 Rating</p>
+                <p>Duration: 6 Weeks</p>
+                <button onclick="enrollCourse('Web Designing')">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card" data-category="business">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" alt="Business">
+            <div class="course-info">
+                <h3>Business Management</h3>
+                <p>Understand business strategies and management skills.</p>
+                <p class="instructor">Instructor: David Wilson</p>
+                <p class="rating">★★★★☆ 4.5 Rating</p>
+                <p>Duration: 5 Weeks</p>
+                <button onclick="enrollCourse('Business Management')">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card" data-category="data">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="Data Science">
+            <div class="course-info">
+                <h3>Data Science</h3>
+                <p>Learn data analysis, visualization and machine learning basics.</p>
+                <p class="instructor">Instructor: Michael Brown</p>
+                <p class="rating">★★★★★ 4.9 Rating</p>
+                <p>Duration: 10 Weeks</p>
+                <button onclick="enrollCourse('Data Science')">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-card" data-category="programming">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" alt="Java Programming">
+            <div class="course-info">
+                <h3>Java Programming</h3>
+                <p>Master Java programming and object-oriented concepts.</p>
+                <p class="instructor">Instructor: Robert Lee</p>
+                <p class="rating">★★★★☆ 4.6 Rating</p>
+                <p>Duration: 8 Weeks</p>
+                <button onclick="enrollCourse('Java Programming')">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- Course 6 -->
+        <div class="course-card" data-category="design">
+            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=500" alt="UI UX Design">
+            <div class="course-info">
+                <h3>UI/UX Design</h3>
+                <p>Learn to create user-friendly and modern website designs.</p>
+                <p class="instructor">Instructor: Emma Davis</p>
+                <p class="rating">★★★★★ 4.8 Rating</p>
+                <p>Duration: 7 Weeks</p>
+                <button onclick="enrollCourse('UI/UX Design')">Enroll Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Learning Objectives -->
+<section class="objectives">
+    <h2>Learning Objectives</h2>
+
+    <ul>
+        <li>✔ Develop technical and professional skills.</li>
+        <li>✔ Learn programming languages.</li>
+        <li>✔ Build real-world projects.</li>
+        <li>✔ Improve problem-solving abilities.</li>
+        <li>✔ Prepare for future career opportunities.</li>
+    </ul>
+</section>
+
+<!-- Progress Section -->
+<section class="progress-section" id="progress">
+    <h2>My Learning Progress</h2>
+
+    <div class="progress-box">
+        <h3>Course Completion</h3>
+        <p id="progress-text">65% Completed</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <h3>LearnHub Online Learning Platform</h3>
+    <p>Email: support@learnhub.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>© 2026 LearnHub. All Rights Reserved.</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+let enrolledCourses = 0;
+
+function enrollCourse(courseName) {
+    enrolledCourses++;
+
+    let progress = Math.min(enrolledCourses * 10, 100);
+
+    document.getElementById("progress-fill").style.width = progress + "%";
+
+    document.getElementById("progress-text").innerText =
+        progress + "% Completed";
+
+    alert("Successfully enrolled in " + courseName + "!");
+}
+
+function filterCourses(category) {
+    let courses = document.querySelectorAll(".course-card");
+
+    courses.forEach(function(course) {
+        if (category === "all" ||
+            course.dataset.category === category) {
+            course.style.display = "block";
+        } else {
+            course.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

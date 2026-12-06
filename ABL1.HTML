@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Treats Bakery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #fff8f0;
+    color: #442b20;
+}
+
+/* Navigation */
+header {
+    background-color: #5c3025;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffc98b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ffc98b;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400");
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background-color: #ffb36b;
+    color: #442b20;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    background-color: white;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 45px 10%;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #9b4d32;
+}
+
+.about p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Products */
+.products {
+    padding: 35px 5%;
+}
+
+.products h2,
+.gallery h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #9b4d32;
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 15px 0 8px;
+}
+
+.product-card p {
+    margin: 8px;
+    color: #765548;
+}
+
+.price {
+    color: #228b22 !important;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product-card button {
+    background-color: #9b4d32;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.product-card button:hover {
+    background-color: #5c3025;
+}
+
+/* Special Offers */
+.offer {
+    background-color: #f6d5b8;
+    text-align: center;
+    padding: 40px 15px;
+    margin: 30px 0;
+}
+
+.offer h2 {
+    font-size: 30px;
+    color: #8b3e27;
+    margin-bottom: 12px;
+}
+
+.offer p {
+    font-size: 18px;
+}
+
+/* Image Gallery */
+.gallery {
+    padding: 35px 5%;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+}
+
+/* Contact */
+.contact {
+    background-color: #f6e5d8;
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #9b4d32;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 12px;
+    font-size: 17px;
+}
+
+/* Footer */
+footer {
+    background-color: #5c3025;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive Design */
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo">🍰 Sweet Treats</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <h1>Welcome to Sweet Treats Bakery</h1>
+    <p>Freshly Baked Happiness in Every Bite!</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Explore Products
+    </button>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <h2>About Our Bakery</h2>
+    <p>
+        Welcome to Sweet Treats Bakery! We make delicious cakes,
+        pastries, cookies and customized cakes using fresh ingredients.
+        Our goal is to make every celebration special with sweet and
+        tasty treats.
+    </p>
+</section>
+
+<!-- Products Section -->
+<section class="products" id="products">
+    <h2>Our Delicious Products</h2>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Chocolate Cake">
+            <h3>Chocolate Cake</h3>
+            <p>Rich and creamy chocolate cake.</p>
+            <p class="price">₹650</p>
+            <button onclick="orderProduct('Chocolate Cake')">Order Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Pastry">
+            <h3>Fresh Pastries</h3>
+            <p>Soft and delicious fresh pastries.</p>
+            <p class="price">₹120</p>
+            <button onclick="orderProduct('Fresh Pastries')">Order Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+            <h3>Cookies</h3>
+            <p>Crunchy and tasty homemade cookies.</p>
+            <p class="price">₹180</p>
+            <button onclick="orderProduct('Cookies')">Order Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=500" alt="Cupcakes">
+            <h3>Cupcakes</h3>
+            <p>Beautiful and delicious cupcakes.</p>
+            <p class="price">₹90</p>
+            <button onclick="orderProduct('Cupcakes')">Order Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500" alt="Birthday Cake">
+            <h3>Birthday Cake</h3>
+            <p>Special cakes for birthday celebrations.</p>
+            <p class="price">₹950</p>
+            <button onclick="orderProduct('Birthday Cake')">Order Now</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500" alt="Custom Cake">
+            <h3>Custom Cakes</h3>
+            <p>Customized cakes for every occasion.</p>
+            <p class="price">₹1,200</p>
+            <button onclick="orderProduct('Custom Cake')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Seasonal Offers -->
+<section class="offer">
+    <h2>🎉 Special Seasonal Offers 🎉</h2>
+    <p>Enjoy 20% OFF on all cakes this festive season!</p>
+    <p>Order your favourite cake today!</p>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+    <h2>Our Bakery Gallery</h2>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Cake">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Pastries">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+        <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=500" alt="Cupcakes">
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Address: Vijayawada, Andhra Pradesh</p>
+    <p>📞 Phone: +91 98765 43210</p>
+    <p>📧 Email: sweettreats@gmail.com</p>
+    <p>🕒 Opening Hours: 9:00 AM - 9:00 PM</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Sweet Treats Bakery. All Rights Reserved.</p>
+    <p>Made with ❤️ for Cake Lovers</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+function orderProduct(productName) {
+    alert("Thank you for choosing " + productName +
+          "! Please contact our bakery to complete your order.");
+}
+</script>
+
+</body>
+</html>
